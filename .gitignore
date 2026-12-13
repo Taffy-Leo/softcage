@@ -1,0 +1,25 @@
+# build outputs
+dist/
+driver/x64/
+driver/ARM64/
+shell/x64/
+tools/x64/
+*.sys
+*.exe
+*.obj
+*.pdb
+*.ilk
+*.exp
+*.lib
+*.log
+
+# test code-signing certs (private keys must never be committed)
+*.pfx
+*.cer
+test/*.pfx
+test/*.cer
+
+# runtime / debug
+tmp/
+data/
+*.dmp

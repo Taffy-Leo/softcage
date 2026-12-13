@@ -1,0 +1,37 @@
+[Version]
+Signature   = "$Windows NT$"
+Class       = System
+ClassGuid   = {4D36E97D-E325-11CE-BFC1-08002BE10318}
+Provider    = %ProviderName%
+DriverVer   = 12/12/2026,1.0.0.0
+CatalogFile = SoftBox.cat
+
+[DestinationDirs]
+DefaultDestDir = 12
+
+[DefaultInstall.NTamd64]
+CopyFiles = SoftBox.DriverFiles
+AddReg    = SoftBox.InstancesAddReg
+
+[DefaultInstall.NTamd64.Services]
+AddService = SoftBox, %ServiceDisplayName%, SoftBox.Service
+
+[SoftBox.DriverFiles]
+%12%\SoftBox.sys
+
+[SoftBox.Service]
+DisplayName   = %ServiceDisplayName%
+ServiceType   = 2
+StartType     = 3
+ErrorControl  = 1
+ServiceBinary = %12%\SoftBox.sys
+
+[SoftBox.InstancesAddReg]
+HKR,,"Instances",0x00000000,"\Instances"
+HKR,"Instances","DefaultInstance",0x00000000,"SoftBox Instance"
+HKR,"Instances\SoftBox Instance","Altitude",0x00000000,"385000"
+HKR,"Instances\SoftBox Instance","Flags",0x00010001,0
+
+[Strings]
+ProviderName       = "SoftBox"
+ServiceDisplayName = "SoftBox Application Virtualization Filter"

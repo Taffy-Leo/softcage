@@ -1,0 +1,50 @@
+#pragma once
+
+#include <fltKernel.h>
+#include <ntstrsafe.h>
+
+#define SOFTBOX_TAG 'xboS'   // 'Sobx'
+
+#define SOFTBOX_MAX_APPS 32
+#define SOFTBOX_MAX_LOG  64
+
+//
+// One managed application (registered from user mode).
+//
+typedef struct _SOFTBOX_APP {
+    BOOLEAN InUse;
+    BOOLEAN Active;
+    WCHAR   AppId[64];
+    WCHAR   ImageName[128];   // process image base name, e.g. "notepad.exe"
+} SOFTBOX_APP, *PSOFTBOX_APP;
+
+//
+// Control device IOCTLs.
+//
+#define SOFTBOX_DEVICE_TYPE 0x9F01
+
+#define SOFTBOX_IOCTL_REGISTER \
+    CTL_CODE(SOFTBOX_DEVICE_TYPE, 0x801, METHOD_BUFFERED, FILE_READ_DATA | FILE_WRITE_DATA)
+
+#define SOFTBOX_IOCTL_SET_ACTIVE \
+    CTL_CODE(SOFTBOX_DEVICE_TYPE, 0x802, METHOD_BUFFERED, FILE_READ_DATA | FILE_WRITE_DATA)
+
+#define SOFTBOX_IOCTL_QUERY \
+    CTL_CODE(SOFTBOX_DEVICE_TYPE, 0x803, METHOD_BUFFERED, FILE_READ_DATA)
+
+#define SOFTBOX_IOCTL_LOG \
+    CTL_CODE(SOFTBOX_DEVICE_TYPE, 0x804, METHOD_BUFFERED, FILE_READ_DATA)
+
+#define SOFTBOX_IOCTL_CLEAR_LOG \
+    CTL_CODE(SOFTBOX_DEVICE_TYPE, 0x805, METHOD_BUFFERED, FILE_READ_DATA | FILE_WRITE_DATA)
+
+typedef struct _SOFTBOX_REGISTER_INPUT {
+    WCHAR   AppId[64];
+    WCHAR   ImageName[128];
+    BOOLEAN Active;
+} SOFTBOX_REGISTER_INPUT, *PSOFTBOX_REGISTER_INPUT;
+
+typedef struct _SOFTBOX_ACTIVE_INPUT {
+    WCHAR   AppId[64];
+    BOOLEAN Active;
+} SOFTBOX_ACTIVE_INPUT, *PSOFTBOX_ACTIVE_INPUT;
