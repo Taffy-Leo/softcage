@@ -1,4 +1,4 @@
-﻿# SoftBox unified build: shell exe + minifilter driver + softboxctl
+# SoftBox unified build: shell exe + minifilter driver + softboxctl
 # Usage: powershell -NoProfile -File build.ps1 [-SkipDriver]
 param([switch]$SkipDriver)
 
@@ -45,6 +45,13 @@ Copy-Item $driverSys (Join-Path $dist 'driver\SoftBox.sys') -Force
 Copy-Item (Join-Path $root 'tools\softboxctl.exe') $dist -Force
 Copy-Item (Join-Path $root 'README.md') $dist -Force
 Copy-Item (Join-Path $root 'docs\RELEASE_NOTES.md') $dist -Force
+Copy-Item (Join-Path $root 'docs\INSTALL.md') $dist -Force
+New-Item -ItemType Directory -Force -Path (Join-Path $dist 'scripts') | Out-Null
+Copy-Item (Join-Path $root 'scripts\install_driver.ps1') (Join-Path $dist 'scripts') -Force
+Copy-Item (Join-Path $root 'scripts\uninstall_driver.ps1') (Join-Path $dist 'scripts') -Force
+if (Test-Path (Join-Path $root 'test\softbox_test.cer')) {
+    Copy-Item (Join-Path $root 'test\softbox_test.cer') (Join-Path $dist 'driver\SoftBoxTest.cer') -Force
+}
 
 "BUILD_OK: $dist"
 Get-ChildItem $dist -Recurse -File | Select-Object FullName, Length | Format-Table -AutoSize
