@@ -1,4 +1,4 @@
-﻿# SoftCage 软笼
+# SoftCage 软笼
 
 复刻云端软件平台原理的应用管理工具（对外名 SoftCage，内部标识沿用 SoftBox：驱动名、服务名、虚拟路径前缀）：应用装进隔离层、不写真实系统、可一键激活/隐藏/删除/备份迁移。
 
@@ -57,7 +57,10 @@ powershell -NoProfile -File scripts\test-vm.ps1
 - **M5（壳与驱动联动）**：完成。启动自动 `register` 受管进程、隐藏/显示切换 `active`，
   驱动未加载时静默降级。
 - **M6（测试加固）**：完成。Driver Verifier 标准规则下功能测试通过；卸载无残留。
-  已知：verifier+强制重启时序下 VM 出现过一次启动挂起（无 dump）；Win11/长路径/磁盘满未测。
+  已知：verifier+强制重启时序下 VM 出现过一次启动挂起（无 dump）；长路径/磁盘满未测。
+- **Win11 兼容性**：⚠️ **暂标记为不兼容（待调试）**。2026-12-13 在 Win11 25H2（GPD 掌机）实测：
+  驱动在测试模式下能加载、主程序正常，但 `softboxctl` 发 IOCTL（register/clear）后驱动崩溃/被系统停止
+  （STOPPED 1077），文件写重定向也未生效。Win10 19045 正常。需在 Win11 VM + WinDbg 调试后再支持。
 
 ## 环境与签名
 
