@@ -1,4 +1,4 @@
-# SoftBox 驱动卸载（管理员，自提升）
+﻿# SoftBox 驱动卸载（管理员，自提升）
 $ErrorActionPreference = 'Continue'
 
 $isAdmin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)

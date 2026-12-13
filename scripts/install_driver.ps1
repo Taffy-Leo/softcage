@@ -1,4 +1,4 @@
-# SoftCage 驱动安装（管理员，自提升）
+﻿# SoftCage 驱动安装（管理员，自提升）
 # 绿色包里的外壳会调用本脚本安装 minifilter。用法：
 #   powershell -NoProfile -ExecutionPolicy Bypass -File scripts\install_driver.ps1
 $ErrorActionPreference = 'Stop'
