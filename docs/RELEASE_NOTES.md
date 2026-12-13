@@ -1,4 +1,4 @@
-# SoftBox v0.1.0 发布说明
+﻿# SoftCage v0.1.0 发布说明（内部标识 SoftBox）
 
 ## 这是什么
 

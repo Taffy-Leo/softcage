@@ -1,4 +1,4 @@
-// SoftBox 软盒 - Win32 原生版（零运行时依赖，静态链接 /MT）
+﻿// SoftCage 软笼 - Win32 原生版（零运行时依赖，静态链接 /MT）
 #define _CRT_SECURE_NO_WARNINGS
 #include <windows.h>
 #include <commctrl.h>
@@ -18,7 +18,7 @@
 #pragma comment(lib, "comdlg32.lib")
 #pragma comment(lib, "advapi32.lib")
 
-#define APP_TITLE L"SoftBox 软盒"
+#define APP_TITLE L"SoftCage 软笼"
 #define MAX_APPS 256
 #define MAX_PATHL 1024
 
