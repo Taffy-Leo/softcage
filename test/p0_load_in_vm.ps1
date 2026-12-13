@@ -11,9 +11,9 @@
 
 $ErrorActionPreference = 'Stop'
 
-$driverDir = 'D:\AI\projects\softbox\driver'
+$driverDir = Join-Path (Split-Path -Parent $PSScriptRoot) 'driver'
 $sysPath   = Join-Path $driverDir 'x64\Debug\SoftBox.sys'
-$testDir   = 'D:\AI\projects\softbox\test'
+$testDir   = $PSScriptRoot
 $pfxPath   = Join-Path $testDir 'softbox_test.pfx'
 $cerPath   = Join-Path $testDir 'softbox_test.cer'
 $pfxPass   = 'softbox'

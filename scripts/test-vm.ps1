@@ -7,7 +7,8 @@ param([switch]$SkipBuild, [string]$VMName = 'CloudWin10')
 
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
-$vcvars = 'D:\VS2022BuildTools\VC\Auxiliary\Build\vcvars64.bat'
+$vsRoot = if ($env:VS_BUILDTOOLS) { $env:VS_BUILDTOOLS } else { 'D:\VS2022BuildTools' }
+$vcvars = Join-Path $vsRoot 'VC\Auxiliary\Build\vcvars64.bat'
 $signtool = Get-ChildItem 'C:\Program Files (x86)\Windows Kits\10\bin' -Recurse -Filter signtool.exe -ErrorAction SilentlyContinue |
     Where-Object { $_.FullName -match 'x64' } | Select-Object -First 1
 $mkisofs = 'C:\Program Files (x86)\VMware\VMware Workstation\mkisofs.exe'

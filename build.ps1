@@ -1,11 +1,12 @@
-# SoftBox unified build: shell exe + minifilter driver + softboxctl
+﻿# SoftBox unified build: shell exe + minifilter driver + softboxctl
 # Usage: powershell -NoProfile -File build.ps1 [-SkipDriver]
 param([switch]$SkipDriver)
 
 $ErrorActionPreference = 'Stop'
 $root = $PSScriptRoot
-$vcvars = 'D:\VS2022BuildTools\VC\Auxiliary\Build\vcvars64.bat'
-$msbuild = 'D:\VS2022BuildTools\MSBuild\Current\Bin\MSBuild.exe'
+$vsRoot = if ($env:VS_BUILDTOOLS) { $env:VS_BUILDTOOLS } else { 'D:\VS2022BuildTools' }
+$vcvars = Join-Path $vsRoot 'VC\Auxiliary\Build\vcvars64.bat'
+$msbuild = Join-Path $vsRoot 'MSBuild\Current\Bin\MSBuild.exe'
 if (-not (Test-Path $vcvars)) { throw "vcvars64.bat not found: $vcvars" }
 
 # stop running shell to avoid file lock

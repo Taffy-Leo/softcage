@@ -1,7 +1,7 @@
-﻿# 组装 SoftBox 绿色便携包 -> D:\AI\projects\softbox-portable\SoftBox
+﻿# 组装 SoftBox 绿色便携包 -> 同级 softbox-portable 目录\SoftBox
 $ErrorActionPreference = 'Stop'
-$src = 'D:\AI\projects\softbox'
-$root = 'D:\AI\projects\softbox-portable'
+$src = Split-Path -Parent $PSScriptRoot
+$root = Join-Path (Split-Path -Parent $src) 'softbox-portable'
 $out = Join-Path $root 'SoftBox'
 Remove-Item $out -Recurse -Force -ErrorAction SilentlyContinue
 New-Item -ItemType Directory -Force -Path $out | Out-Null

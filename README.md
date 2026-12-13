@@ -1,4 +1,4 @@
-# SoftBox 软盒
+﻿# SoftBox 软盒
 
 复刻云端软件平台原理的应用管理工具：应用装进隔离层、不写真实系统、可一键激活/隐藏/删除/备份迁移。
 
@@ -62,7 +62,7 @@ powershell -NoProfile -File scripts\test-vm.ps1
 ## 环境与签名
 
 - 目标：Win10 19045 / Win11 23H2+ x64（纯 64 位）。
-- 构建：`D:\VS2022BuildTools` + WDK 10.0.26100。
+- 构建：VS Build Tools + WDK 10.0.26100。
 - 测试机：Hyper-V `CloudWin10`（Win10 22H2，testsigning 已开，检查点 `softbox-baseline`）。
 - 驱动为自签，加载需要测试模式；正式分发需 EV 证书 + Microsoft attestation。
 

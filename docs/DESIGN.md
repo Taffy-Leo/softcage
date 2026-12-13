@@ -1,4 +1,4 @@
-# SoftBox（软盒）设计文档
+﻿# SoftBox（软盒）设计文档
 
 > 目标：复刻「云端软件平台」的应用虚拟化原理——软件装进隔离层、不写真实系统、可一键激活/隐藏/删除。
 > 现代实现：内核 minifilter（文件）+ 注册表回调（注册表）+ 用户态控制服务。仅自用，先走测试模式 + 自签名。
@@ -71,7 +71,7 @@ SoftBox.sys (minifilter + registry callback)
 
 ## 5. 测试与签名
 
-- 测试机：复用 `D:\AI\vms\CloudWin10\CloudWin10.vhdx`（Win10 22H2，已开测试模式）。
+- 测试机：复用 <VM 磁盘路径>（Win10 22H2，已开测试模式）。
 - 签名：`New-SelfSignedCertificate` + `signtool` 签 `.sys`，证书导入 `Root` + `TrustedPublisher`；`bcdedit /set testsigning on`。
 - 日常使用机（4090）：**不开**测试模式；等 P2 稳定后再评估 EV 证书（Certum/SSL.com EV，约 300–500 元/年）+ Microsoft Partner Center attestation 签名。
 

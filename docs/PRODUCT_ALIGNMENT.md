@@ -1,6 +1,6 @@
-# 产品文档对齐（SoftBox 首版）
+﻿# 产品文档对齐（SoftBox 首版）
 
-> 来源：`C:\Users\liche\Documents\Codex\2026-12-12\ni\outputs\云端软件平台重做产品文档.docx`（2026-12-12 11:17）
+> 来源：PRD 文档（本地）（2026-12-12 11:17）
 > 对照：`docs/CLOUD_ANALYSIS.md`（原版逆向总结）
 
 ## 1. 用户产品文档要点
