@@ -1,4 +1,4 @@
-# SoftBox P0 - sign and load the skeleton driver in the Win10 test VM.
+﻿# SoftBox P0 - sign and load the skeleton driver in the Win10 test VM.
 #
 # Run from the 4090 host (non-elevated):  powershell -NoProfile -File D:\AI\projects\softbox\test\p0_load_in_vm.ps1
 #
@@ -42,7 +42,7 @@ if ($LASTEXITCODE -ne 0) { throw "signtool failed: $LASTEXITCODE" }
 # 3. copy into VM (base64, driver is small)
 $sysB64 = [Convert]::ToBase64String([IO.File]::ReadAllBytes($sysPath))
 $cerB64 = [Convert]::ToBase64String([IO.File]::ReadAllBytes($cerPath))
-$cred = New-Object System.Management.Automation.PSCredential('test', (ConvertTo-SecureString 'Test1234!' -AsPlainText -Force))
+$cred = New-Object System.Management.Automation.PSCredential('test', (ConvertTo-SecureString (if ($env:SOFTBOX_VM_PASS) { $env:SOFTBOX_VM_PASS } else { 'Test1234!' }) -AsPlainText -Force))
 
 Invoke-Command -VMName 'CloudWin10' -Credential $cred -ScriptBlock {
     param($sysB64, $cerB64)

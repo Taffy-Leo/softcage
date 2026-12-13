@@ -54,7 +54,7 @@ Start-Sleep -Seconds 100
 Set-VMDvdDrive -VMName $VMName -ControllerNumber 1 -ControllerLocation 0 -Path $iso -ErrorAction SilentlyContinue
 Start-Sleep -Seconds 3
 
-$cred = New-Object System.Management.Automation.PSCredential('test', (ConvertTo-SecureString 'Test1234!' -AsPlainText -Force))
+$cred = New-Object System.Management.Automation.PSCredential('test', (ConvertTo-SecureString (if ($env:SOFTBOX_VM_PASS) { $env:SOFTBOX_VM_PASS } else { 'Test1234!' }) -AsPlainText -Force))
 $result = Invoke-Command -VMName $VMName -Credential $cred -ErrorAction Continue -ScriptBlock {
     $ErrorActionPreference = 'Continue'
     $cd = Get-CimInstance Win32_CDROMDrive | Select-Object -First 1
