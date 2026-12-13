@@ -26,3 +26,7 @@ data/
 
 # generated test ISO
 test-deps/
+
+__pycache__/
+*.pyc
+*.tlog
